@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Combien de clubs puis-je avoir dans mon sac ?",
+    "ground_truth": "Selon la Règle 4.1b, un joueur peut avoir maximum 14 clubs dans son sac pendant un tour stipulé.",
+    "context_rules": ["4.1b"],
+    "category": "equipment",
+    "difficulty": "beginner",
+    "language": "fr"
+  },
+  {
+    "question": "Que faire si ma balle tombe dans l'eau ?",
+    "ground_truth": "Selon la Règle 17, si votre balle est dans une zone de pénalité (eau), vous avez plusieurs options avec une pénalité d'un coup : jouer la balle comme elle repose, dropper en arrière sur la ligne, ou rejouer depuis le point précédent.",
+    "context_rules": ["17.1", "17.2"],
+    "category": "penalty_areas",
+    "difficulty": "beginner",
+    "language": "fr"
+  },
+  {
+    "question": "Puis-je réparer un impact de balle sur le green ?",
+    "ground_truth": "Oui, selon la Règle 13.1c, vous pouvez réparer les impacts de balle, les anciens trous de drapeau et les dommages causés par le greenkeeper sur le green.",
+    "context_rules": ["13.1c"],
+    "category": "green",
+    "difficulty": "beginner",
+    "language": "fr"
+  },
+  {
+    "question": "What is the penalty for grounding your club in a bunker?",
+    "ground_truth": "According to Rule 12.2b, grounding your club in a bunker before making a stroke results in a general penalty (2 strokes in stroke play, loss of hole in match play).",
+    "context_rules": ["12.2b"],
+    "category": "bunker",
+    "difficulty": "intermediate",
+    "language": "en"
+  },
+  {
+    "question": "Que signifie 'coup et distance' ?",
+    "ground_truth": "Coup et distance signifie que vous devez rejouer depuis l'endroit du coup précédent avec une pénalité d'un coup. C'est l'option pour une balle perdue ou hors limites selon la Règle 18.2.",
+    "context_rules": ["18.2"],
+    "category": "lost_ball",
+    "difficulty": "intermediate",
+    "language": "fr"
+  },
+  {
+    "question": "Puis-je ancrer mon putter contre mon corps ?",
+    "ground_truth": "Non, selon la Règle 10.1b, vous ne pouvez pas ancrer votre club directement ou indirectement en créant un point d'ancrage. Le club doit être tenu librement.",
+    "context_rules": ["10.1b"],
+    "category": "putting",
+    "difficulty": "intermediate",
+    "language": "fr"
+  },
+  {
+    "question": "What are the differences between stroke play and match play regarding penalty application?",
+    "ground_truth": "In stroke play, most penalties are two strokes (general penalty). In match play, most penalties result in loss of hole. Some specific penalties like out of bounds remain stroke and distance in both formats.",
+    "context_rules": ["3.3", "3.2"],
+    "category": "formats",
+    "difficulty": "advanced",
+    "language": "en"
+  },
+  {
+    "question": "Quand puis-je déclarer ma balle injouable ?",
+    "ground_truth": "Selon la Règle 19.2, vous pouvez déclarer votre balle injouable partout sur le parcours sauf dans une zone de pénalité. Vous avez alors trois options avec une pénalité d'un coup : coup et distance, dégagement en arrière sur la ligne, ou dégagement latéral.",
+    "context_rules": ["19.2", "19.3"],
+    "category": "unplayable",
+    "difficulty": "intermediate",
+    "language": "fr"
+  },
+  {
+    "question": "Que faire si je touche accidentellement ma balle avec mon club pendant un practice swing ?",
+    "ground_truth": "Selon la Règle 9.4, si vous bougez accidentellement votre balle pendant un practice swing, il n'y a pas de pénalité mais vous devez la replacer.",
+    "context_rules": ["9.4"],
+    "category": "ball_moved",
+    "difficulty": "intermediate",
+    "language": "fr"
+  },
+  {
+    "question": "Can I use a distance measuring device during my round?",
+    "ground_truth": "According to Rule 4.3, you may use a distance measuring device unless the Local Rule prohibits it. However, you cannot use features that measure elevation, wind, or other conditions that might affect play.",
+    "context_rules": ["4.3"],
+    "category": "equipment",
+    "difficulty": "beginner",
+    "language": "en"
+  }
+]

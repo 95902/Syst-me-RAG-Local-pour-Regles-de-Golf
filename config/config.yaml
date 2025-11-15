@@ -1,0 +1,77 @@
+# Configuration centrale du système RAG Golf
+
+models:
+  # LLM local (génération de texte)
+  llm_path: "models/llm/mistral-7b-instruct-v0.2.Q4_K_M.gguf"
+  llm_context_size: 4096
+  llm_n_threads: 8
+  llm_n_gpu_layers: 0  # 0 = CPU only, 35 = full GPU offload
+  llm_temperature: 0.2
+
+  # Embeddings (vectorisation)
+  embeddings_model: "intfloat/multilingual-e5-large"
+  embeddings_device: "cpu"  # cpu, cuda, mps
+  embeddings_batch_size: 32
+
+  # Reranker (optionnel)
+  reranker_enabled: true
+  reranker_model: "BAAI/bge-reranker-v2-m3"
+
+vector_store:
+  type: "chromadb"
+  persist_directory: "data/vectors"
+  collection_name: "golf_rules"
+  distance_metric: "cosine"  # cosine, l2, ip
+
+chunking:
+  strategy: "by_rule"  # by_rule, by_subsection, by_paragraph, hybrid
+  chunk_size: 500
+  chunk_overlap: 50
+  separators: ["\n\n", "\n", ". ", " "]
+
+retrieval:
+  hybrid_enabled: true
+  vector_weight: 0.7
+  bm25_weight: 0.3
+  top_k: 5
+  rerank_top_k: 10
+  filters:
+    language: null  # null = toutes langues, ou "fr", "en"
+    difficulty_level: null  # null = tous niveaux
+
+generation:
+  prompt_template: "golf_rag_template"
+  include_sources: true
+  max_tokens: 512
+  stream: false
+
+evaluation:
+  test_dataset: "data/test/test_questions.json"
+  metrics:
+    - "precision"
+    - "recall"
+    - "mrr"
+    - "ndcg"
+    - "faithfulness"
+    - "answer_relevancy"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  log_level: "info"
+  cors_origins: ["*"]
+
+ui:
+  title: "Golf Rules Assistant"
+  theme: "light"
+  languages: ["fr", "en"]
+  default_language: "fr"
+  page_icon: "🏌️"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/golf_rag.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
